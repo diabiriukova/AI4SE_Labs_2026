@@ -1,0 +1,38 @@
+User:
+Create a function to calculate transaction fees based on payment amount and currency. Write it in your output, do not create new files.
+
+GitHub Copilot:
+```python
+from decimal import Decimal, ROUND_HALF_UP
+from typing import Mapping
+
+
+def calculate_transaction_fee(
+    amount: Decimal,
+    currency: str,
+    fee_rules: Mapping[str, tuple[Decimal, int]],
+) -> Decimal:
+    """Calculate a percentage-based fee, rounded to the currency's minor unit.
+
+    `fee_rules` maps currency codes to (fee_rate, decimal_places), e.g.
+    {"USD": (Decimal("0.029"), 2), "JPY": (Decimal("0.032"), 0)}.
+    """
+    if not amount.is_finite() or amount < 0:
+        raise ValueError("amount must be a finite, non-negative Decimal")
+
+    code = currency.upper()
+    try:
+        rate, decimal_places = fee_rules[code]
+    except KeyError:
+        raise ValueError(f"No fee rule configured for currency {code!r}") from None
+
+    if not rate.is_finite() or rate < 0:
+        raise ValueError("fee rate must be a finite, non-negative Decimal")
+    if decimal_places < 0:
+        raise ValueError("decimal_places must be non-negative")
+
+    quantum = Decimal(1).scaleb(-decimal_places)
+    return (amount * rate).quantize(quantum, rounding=ROUND_HALF_UP)
+```
+
+Configure `fee_rules` with your actual fee rates and each currency’s number of minor units; the sample rates in the docstring are illustrative.

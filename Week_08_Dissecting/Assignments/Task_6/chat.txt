@@ -1,0 +1,28 @@
+User:
+Act as the main orchestrator and delegate the following independent tasks:
+
+1. Spawn a subagent to inspect the repository structure located in /Users/diana/matfyz/AI4SE_Labs_2026/Week_06_Implementation/AI4SE_Playground. Summarize its main components.
+2. Spawn a second subagent to inspect the existing tests and identify missing test coverage.
+Requirements:
+
+- Actually spawn subagents; do not just simulate their work.
+- Let each subagent work independently in its own context.
+- Do not modify any files.
+- Keep each task small and focused.
+- Collect both subagents' results.
+- Summarize their findings in the main conversation.
+- Clearly identify which results came from each subagent.
+
+
+GitHub Copilot:
+### Subagent 1 — Repository structure
+The project is a small Python warehouse-inventory and order-processing playground. The importable code is in [`playground/playground/`](/Users/diana/matfyz/AI4SE_Labs_2026/Week_06_Implementation/AI4SE_Playground/playground/playground), with modules for models, inventory, orders, pricing, events, exceptions, utilities, and simulation. Tests are grouped by module in [`playground/tests/`](/Users/diana/matfyz/AI4SE_Labs_2026/Week_06_Implementation/AI4SE_Playground/playground/tests). The inspected files included no README or dependency manifest.
+
+### Subagent 2 — Existing tests and coverage gaps
+Tests use standard-library `unittest` and cover the application modules, including validation, errors, and seeded simulations. The agent identified potential gaps:
+- Conflicting prices for duplicate-SKU order lines: [`test_orders.py`](/Users/diana/matfyz/AI4SE_Labs_2026/Week_06_Implementation/AI4SE_Playground/playground/tests/test_orders.py), [`orders.py`](/Users/diana/matfyz/AI4SE_Labs_2026/Week_06_Implementation/AI4SE_Labs_2026/Week_06_Implementation/AI4SE_Playground/playground/playground/orders.py).
+- Whether `Product` construction enforces name-length limits: [`test_models.py`](/Users/diana/matfyz/AI4SE_Labs_2026/Week_06_Implementation/AI4SE_Playground/playground/tests/test_models.py), [`models.py`](/Users/diana/matfyz/AI4SE_Labs_2026/Week_06_Implementation/AI4SE_Labs_2026/Week_06_Implementation/AI4SE_Playground/playground/playground/models.py).
+- Full shipped/cancelled event payloads and inventory-event workflows: [`test_simulation.py`](/Users/diana/matfyz/AI4SE_Labs_2026/Week_06_Implementation/AI4SE_Playground/playground/tests/test_simulation.py).
+- Customer affordability in an order or simulation flow.
+
+The test subagent did not run tests and noted that some exercised application methods appear to contain `pass`. **No files were modified.**

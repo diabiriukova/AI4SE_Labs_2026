@@ -1,0 +1,14 @@
+{
+  "mcpServers": {
+    "text-analyzer": {
+      "type": "stdio",
+      "command": "/Users/diana/matfyz/AI4SE_Labs_2026/Week_08_Dissecting/Assignments/Task_7/mcp-server/.venv/bin/python",
+      "args": [
+        "/Users/diana/matfyz/AI4SE_Labs_2026/Week_08_Dissecting/Assignments/Task_7/mcp-server/server.py"
+      ],
+      "tools": [
+        "analyze_text"
+      ]
+    }
+  }
+}
