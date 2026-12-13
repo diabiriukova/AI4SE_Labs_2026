@@ -61,3 +61,31 @@
 ## Task 3
 - Awarded: 2b
 - Commentary: the comparison report is very good; great that you were able to observe improvements, the shortcomings such as caution loss could be amended by refining the skill; pity that you did not observe improvement in time - it should ideally spare you of explaning a lot of things to the LLM, but maybe you used the extra time to discuss the proposed architectures and the decision to more depth?; the habit of storing completed (complex) tasks/sessions as skills and reusing them can help you create your own personal toolbox you can rely on
+
+# Week 06 Implementation
+- Awarded: 4.5b out of 5b
+- Commentary: Breakdown below
+
+## Task 1
+- Awarded: 0.5b
+- Commentary: CLI git commands are the reasonable option here; nice that you went an extra mile to assess and validate the repository
+
+## Task 2
+- Awarded: 0.5b
+- Commentary: it would be prefered if code structure (AST-based parsing) was also accounted for here; it is good that your chunks overlap to avoid context-based information loss; I would like to highlight that you explicitly deal with uneven chunk size - as long as your embedder produces same-length embeddings for different-length input texts (they mostly do), your strategy here is fine
+
+## Task 3
+- Awarded: 2b
+- Commentary: usage of an embedder model, regardless of its size, and vector database! are great options here, exactly what was hoped for; there are code-oriented embedders too, but usually larger and maybe difficult to run on some devices; if dealing with vector databases in the future, consider ChromaDB alternatives to choose the one that works the best for your use case (be it ChromaDB or another one)
+
+## Task 4
+- Awarded: 0.5b
+- Commentary: cosine similarity is default and usually also the best for vector similarity, so nice choice; I appreciate the remarks about limitations - e.g. single collection of vectors
+
+## Task 5
+- Awarded: 1b
+- Commentary: nice that you employ AST here; it is allright that some tests fail - our purpose was to try a technique, not to build a perfect solution for the task
+
+## Bonus 1
+- Awarded: 0b
+- Commentary: nothing submitted
