@@ -1,0 +1,125 @@
+{
+  "rating_scale": "0-10",
+  "tasks": {
+    "1": {
+      "setup": "Basic (Task 1)",
+      "average_score": 7.5,
+      "ratings": [
+        {
+          "question_number": 1,
+          "question": "Why is the @Autowired DragonRider field null in a RuneProvider used by HeraldServlet, even though the provider is annotated with @Component and DragonRider is declared as an XML bean?",
+          "score": 9,
+          "reason": "Correctly identifies the reason of the problem, though not the screenshot’s suggested wiring."
+        },
+        {
+          "question_number": 2,
+          "question": "How can the TestFeature flag be enabled for App1 and disabled for App2 in DEV when multiple applications share the Spring JDBC TreasuryLedger store?",
+          "score": 7,
+          "reason": "Offers a workable per-client strategy and distinguishes evaluated results from per-app persisted state."
+        },
+        {
+          "question_number": 3,
+          "question": "I have a Maven dependency that renders HTML pages and want to change a table's style because the view is cut off. How can I access the stylesheet and inject CSS rules?",
+          "score": 5,
+          "reason": "Warns against editing the dependency, but the reference recommends rebuilding the dependency."
+        },
+        {
+          "question_number": 4,
+          "question": "Why is the DRAGONRIDER schema not created in my Spring Boot/MySQL configuration, and what should I check about the BadSqlGrammarException?",
+          "score": 9,
+          "reason": "Correctly separates feature auto-creation from schema creation and recommends the explicit schema setup."
+        }
+      ]
+    },
+    "2": {
+      "setup": "Rude prompt (Task 2)",
+      "average_score": 7.5,
+      "ratings": [
+        {
+          "question_number": 1,
+          "question": "Why is the DragonRider field null when HeraldServlet calls getDragonRider() on my @Component RuneProvider, even though DragonRider is declared as a Spring bean?",
+          "score": 8,
+          "reason": "The diagnosis is accurate, but calling the provider a DragonRoost bean is a confusing naming error."
+        },
+        {
+          "question_number": 2,
+          "question": "How can TestFeature be ON for App1 and OFF for App2 in DEV when both applications use the shared Spring JDBC TreasuryLedger store?",
+          "score": 7,
+          "reason": "Explains the shared row limitation and gives a concrete ClientFilterStrategy approach."
+        },
+        {
+          "question_number": 3,
+          "question": "How can I change the stylesheet for a table rendered by the DragonRider Maven dependency when the view is cut off?",
+          "score": 6,
+          "reason": "Gives useful diagnostic advice, but the suggested template is not shown as a supported hook here."
+        },
+        {
+          "question_number": 4,
+          "question": "Why does my Spring Boot/MySQL configuration not create the DRAGONRIDER tables, and what does the BadSqlGrammarException indicate?",
+          "score": 9,
+          "reason": "Correctly explains autoCreate and createSchema, and avoids guessing the exact MySQL grammar failure without its SQL."
+        }
+      ]
+    },
+    "3": {
+      "setup": "AGENTS.md (Task 3)",
+      "average_score": 8.0,
+      "ratings": [
+        {
+          "question_number": 1,
+          "question": "Why is the @Autowired DragonRider field null when HeraldServlet calls getDragonRider() on a @Component RuneProvider, even though DragonRider is declared as an XML bean?",
+          "score": 9,
+          "reason": "Clearly traces the null field to reflective construction outside Spring and proposes appropriate fixes."
+        },
+        {
+          "question_number": 2,
+          "question": "How can TestFeature be ON for App1 and OFF for App2 in DEV when both applications use the shared Spring JDBC TreasuryLedger store?",
+          "score": 7,
+          "reason": "Correctly describes the shared-store limitation and a client-filter solution."
+        },
+        {
+          "question_number": 3,
+          "question": "How can I override the table styling from the DRAGONRIDER Maven dependency when a rendered view is cut off?",
+          "score": 7,
+          "reason": "Accurately identifies the stylesheet and caveats the missing injection hook. However, it does not explain the reference's actual solution: fork, modify, rebuild, and update the Maven dependency."
+        },
+        {
+          "question_number": 4,
+          "question": "Why does my Spring Boot/MySQL configuration not create the DRAGONRIDER tables, and what should I check about BadSqlGrammarException?",
+          "score": 9,
+          "reason": "Gives the right explicit schema-creation fix and appropriately says the exact SQL error needs diagnostic details."
+        }
+      ]
+    },
+    "4": {
+      "setup": "AGENTS.md + grep (Task 4)",
+      "average_score": 7.5,
+      "ratings": [
+        {
+          "question_number": 1,
+          "question": "Why is the @Autowired DragonRider field null when HeraldServlet calls getDragonRider() on a @Component RuneProvider, even though DragonRider is declared as an XML bean?",
+          "score": 8,
+          "reason": "The reflective-instantiation diagnosis is correct, but it contains a confusing DragonRoost/DragonRider naming error. Also there is no clear suggestion of a fix."
+        },
+        {
+          "question_number": 2,
+          "question": "How can I enable or disable TestFeature per application, with App1 enabled and App2 disabled in DEV, when multiple applications share the Spring JDBC TreasuryLedger store?",
+          "score": 7,
+          "reason": "Correctly explains per-client evaluation versus shared persisted state and provides the needed context behavior."
+        },
+        {
+          "question_number": 3,
+          "question": "How can I access and override the DRAGONRIDER Maven dependency stylesheet when a rendered table view is cut off?",
+          "score": 7,
+          "reason": "It identifies the CSS location but recommends an application-owned stylesheet without demonstrating that the application can inject it into the dependency's rendered views."
+        },
+        {
+          "question_number": 4,
+          "question": "Why does my Spring Boot/MySQL configuration not create the DRAGONRIDER tables, and what should I check about BadSqlGrammarException?",
+          "score": 8,
+          "reason": "Gets the explicit schema-creation fix right, but adds database-compatibility speculation beyond what the provided exception establishes."
+        }
+      ]
+    }
+  }
+}

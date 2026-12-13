@@ -1,0 +1,161 @@
+{
+  "task": 1,
+  "results": [
+    {
+      "question_number": 1,
+      "question": "Why is the @Autowired DragonRider field null in a RuneProvider used by HeraldServlet, even though the provider is annotated with @Component and DragonRider is declared as an XML bean?",
+      "answer": "HeraldServlet loads the configured RuneProvider class and creates it directly with Class.forName(...).newInstance(), then calls getDragonRider(). This bypasses Spring, so Spring does not populate that manually created provider's @Autowired field; the @Component annotation and XML bean declaration alone do not help. Have the provider explicitly obtain the DragonRider from the Spring context or initialize it itself before returning it. DragonRiderServlet is a separate servlet and uses a static getInstance() factory, so that behavior does not apply to the configured HeraldServlet.",
+      "evidence": [
+        {
+          "file": "data/dragon-rider/dragon-rider-web/src/main/java/org/dragonrider/web/embedded/HeraldServlet.java",
+          "lines": "115-120, 132-134"
+        },
+        {
+          "file": "data/dragon-rider/dragon-rider-core/src/main/java/org/dragonrider/web/RuneProvider.java",
+          "lines": "30-37"
+        },
+        {
+          "file": "data/dragon-rider/dragon-rider-web/src/main/java/org/dragonrider/web/DragonRiderServlet.java",
+          "lines": "143-164"
+        }
+      ],
+      "tokens": {
+        "input": 470,
+        "output": 146,
+        "total": 616,
+        "measurement_type": "estimated"
+      },
+      "inference_time_ms": 111495,
+      "timing_type": "wall_clock"
+    },
+    {
+      "question_number": 2,
+      "question": "How can the TestFeature flag be enabled for App1 and disabled for App2 in DEV when multiple applications share the Spring JDBC TreasuryLedger store?",
+      "answer": "With one shared TreasuryLedger/database, the stored feature state is shared: DRAGONRIDER_FEATURES uses FEAT_UID as its primary key, and TreasuryLedger enable/disable updates a feature by UID alone. For per-application evaluation without changing stores, use the existing ClientFilterStrategy: keep TestFeature enabled and set its grantedClients to App1; have each application call check(\"TestFeature\", context) with the context key clientHostName set to that application's distinct identifier. The strategy returns true only for a listed value, so App1 passes and App2 does not. The repository's strategy tests show the required context key and the positive/negative outcomes. If app identity should not use clientHostName, a custom ToggleDoctrine can evaluate an application ID supplied through ToggleContext; the JDBC schema itself has no application column.",
+      "evidence": [
+        {
+          "file": "data/dragon-rider/dragon-rider-core/src/main/resources/schema-ddl.sql",
+          "lines": "1-10"
+        },
+        {
+          "file": "data/dragon-rider/dragon-rider-store-willow-ledger/src/main/java/org/dragonrider/willowledger/store/TreasuryLedger.java",
+          "lines": "86-106, 150-171"
+        },
+        {
+          "file": "data/dragon-rider/dragon-rider-core/src/main/java/org/dragonrider/strategy/ClientFilterStrategy.java",
+          "lines": "42-45, 87-92"
+        },
+        {
+          "file": "data/dragon-rider/dragon-rider-core/src/main/java/org/dragonrider/DragonRider.java",
+          "lines": "175-186"
+        },
+        {
+          "file": "data/dragon-rider/dragon-rider-core/src/test/resources/test-clientFilterStrategy.xml",
+          "lines": "26-30"
+        },
+        {
+          "file": "data/dragon-rider/dragon-rider-core/src/test/java/org/dragonrider/test/strategy/ClientFilterStrategyTest.java",
+          "lines": "61-86"
+        },
+        {
+          "file": "data/dragon-rider/dragon-rider-core/src/main/java/org/dragonrider/core/ToggleContext.java",
+          "lines": "88-101"
+        },
+        {
+          "file": "data/dragon-rider/dragon-rider-core/src/main/java/org/dragonrider/core/ToggleDoctrine.java",
+          "lines": "31-59"
+        }
+      ],
+      "tokens": {
+        "input": 2050,
+        "output": 215,
+        "total": 2265,
+        "measurement_type": "estimated"
+      },
+      "inference_time_ms": 80355,
+      "timing_type": "wall_clock"
+    },
+    {
+      "question_number": 3,
+      "question": "I have a Maven dependency that renders HTML pages and want to change a table's style because the view is cut off. How can I access the stylesheet and inject CSS rules?",
+      "answer": "The package's web assets are in dragon-rider-web/src/main/resources/static/css; the shared Thymeleaf header loads style.css and dashboard.css, and the properties view additionally loads jquery.dataTables.min.css. The package's style.css sets .table to display:block with horizontal auto overflow, which is a candidate rule to inspect if that table is clipped. Avoid editing the Maven dependency itself: add an application-owned stylesheet and load it after the package styles (or override the relevant table selector in an application-owned template), changing only the rule confirmed to cause the clipping. There is a customCSS init parameter on DragonRiderServlet, but the code only stores its value as a ServletContext attribute, and the templates inspected do not link that attribute. The embedded HeraldServlet instead renders a bundled CSS resource through ConsoleRenderer, so the customCSS parameter is not shown as a hook for that servlet. Confirm which servlet/view is used before choosing the integration point.",
+      "evidence": [
+        {
+          "file": "data/dragon-rider/dragon-rider-web/src/main/resources/static/css/style.css",
+          "lines": "63-67"
+        },
+        {
+          "file": "data/dragon-rider/dragon-rider-web/src/main/resources/views/view-header.html",
+          "lines": "20-25"
+        },
+        {
+          "file": "data/dragon-rider/dragon-rider-web/src/main/resources/views/view-properties.html",
+          "lines": "3-6"
+        },
+        {
+          "file": "data/dragon-rider/dragon-rider-web/src/main/java/org/dragonrider/web/DragonRiderServlet.java",
+          "lines": "166-170"
+        },
+        {
+          "file": "data/dragon-rider/dragon-rider-web/src/main/java/org/dragonrider/web/bean/WebConstants.java",
+          "lines": "341-347"
+        },
+        {
+          "file": "data/dragon-rider/dragon-rider-web/src/main/java/org/dragonrider/web/embedded/ConsoleRenderer.java",
+          "lines": "586-590"
+        },
+        {
+          "file": "data/dragon-rider/dragon-rider-web/src/main/java/org/dragonrider/web/embedded/HeraldServlet.java",
+          "lines": "104-136"
+        }
+      ],
+      "tokens": {
+        "input": 966,
+        "output": 255,
+        "total": 1221,
+        "measurement_type": "estimated"
+      },
+      "inference_time_ms": 64865,
+      "timing_type": "wall_clock"
+    },
+    {
+      "question_number": 4,
+      "question": "Why is the DRAGONRIDER schema not created in my Spring Boot/MySQL configuration, and what should I check about the BadSqlGrammarException?",
+      "answer": "The key issue visible in the configuration is that autoCreate(true) does not create database tables. It enables automatic creation of missing feature records when DragonRider looks up/checks a feature. The configured bean wires TreasuryLedger, CustodyLedger, and AuditLedger, but does not call DragonRider.createSchema(); that method explicitly invokes createSchema() on each configured store. Call dragonrider.createSchema() after setting the stores and datasource, before the application performs feature checks. With audit enabled, the configured AuditLedger is included as well. If BadSqlGrammarException still occurs during schema creation, the repository builds generic DDL through JdbcQueryBuilder, whose own comment warns it may not work for every database. The question does not include the failing SQL or nested MySQL error, so the exact grammar incompatibility cannot be established; inspect the exception's SQL and vendor message to identify the failing statement.",
+      "evidence": [
+        {
+          "file": "data/dragon-rider/dragon-rider-core/src/main/java/org/dragonrider/DragonRider.java",
+          "lines": "426-445, 527-540, 772-783"
+        },
+        {
+          "file": "data/dragon-rider/dragon-rider-core/src/test/java/org/dragonrider/test/DragonRiderTest.java",
+          "lines": "211-223"
+        },
+        {
+          "file": "data/dragon-rider/dragon-rider-store-willow-ledger/src/main/java/org/dragonrider/willowledger/store/TreasuryLedger.java",
+          "lines": "403-415"
+        },
+        {
+          "file": "data/dragon-rider/dragon-rider-store-willow-ledger/src/main/java/org/dragonrider/willowledger/store/CustodyLedger.java",
+          "lines": "214-219"
+        },
+        {
+          "file": "data/dragon-rider/dragon-rider-store-willow-ledger/src/main/java/org/dragonrider/willowledger/store/AuditLedger.java",
+          "lines": "89-94"
+        },
+        {
+          "file": "data/dragon-rider/dragon-rider-core/src/main/java/org/dragonrider/store/JdbcQueryBuilder.java",
+          "lines": "157-175"
+        }
+      ],
+      "tokens": {
+        "input": 1485,
+        "output": 244,
+        "total": 1729,
+        "measurement_type": "estimated"
+      },
+      "inference_time_ms": 76599,
+      "timing_type": "wall_clock"
+    }
+  ]
+}

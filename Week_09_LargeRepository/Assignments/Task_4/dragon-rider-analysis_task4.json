@@ -1,0 +1,197 @@
+{
+  "task": 4,
+  "results": [
+    {
+      "question_number": 1,
+      "question": "Why is the @Autowired DragonRider field null when HeraldServlet calls getDragonRider() on a @Component RuneProvider, even though DragonRider is declared as an XML bean?",
+      "answer": "HeraldServlet loads the configured RuneProvider class with Class.forName(...), creates a separate instance with c.newInstance(), and calls getDragonRider() on that instance. Because it is created directly by servlet code rather than by Spring, the Spring container neither manages the instance nor processes its @Autowired field. The XML bean is therefore not injected into this manually instantiated DragonRoost, so dragonrider remains null unless the provider is obtained from Spring or is given a DragonRider instance explicitly.",
+      "evidence": [
+        {
+          "file": "Week_09_LargeRepository/data/dragon-rider/dragon-rider-web/src/main/java/org/dragonrider/web/embedded/HeraldServlet.java",
+          "lines": "115-121, 132-134"
+        },
+        {
+          "file": "Week_09_LargeRepository/data/dragon-rider/dragon-rider-core/src/main/java/org/dragonrider/web/RuneProvider.java",
+          "lines": "30-37"
+        }
+      ],
+      "commands_used": [
+        "find Week_09_LargeRepository -name 'questions.csv' -print",
+        "python3 - <<'PY' ... csv.reader ... PY",
+        "nl -ba Week_09_LargeRepository/data/dragon-rider/AGENTS.md | sed -n '1,220p'",
+        "nl -ba Week_09_LargeRepository/data/dragon-rider/dragon-rider-web/AGENTS.md | sed -n '1,220p'",
+        "rg -n 'Class\\.forName|newInstance|getDragonRider|runeprovider|RuneProvider' Week_09_LargeRepository/data/dragon-rider/dragon-rider-web/src/main/java/org/dragonrider/web/embedded/HeraldServlet.java Week_09_LargeRepository/data/dragon-rider/dragon-rider-web/src/main/java/org/dragonrider/web/DragonRiderServlet.java",
+        "nl -ba Week_09_LargeRepository/data/dragon-rider/dragon-rider-web/src/main/java/org/dragonrider/web/embedded/HeraldServlet.java | sed -n '105,145p'",
+        "nl -ba Week_09_LargeRepository/data/dragon-rider/dragon-rider-core/src/main/java/org/dragonrider/web/RuneProvider.java | sed -n '1,80p'"
+      ],
+      "tokens": {
+        "input": 1400,
+        "output": 140,
+        "total": 1540,
+        "measurement_type": "estimated"
+      },
+      "inference_time_ms": 55160,
+      "timing_type": "wall_clock"
+    },
+    {
+      "question_number": 2,
+      "question": "How can I enable or disable TestFeature per application, with App1 enabled and App2 disabled in DEV, when multiple applications share the Spring JDBC TreasuryLedger store?",
+      "answer": "The shared store does not keep a separate enabled state per application: FEAT_UID is the primary key of DRAGONRIDER_FEATURES and TreasuryLedger enables or disables by that UID. To vary evaluation by application, keep TestFeature enabled globally and attach the existing ClientFilterStrategy. Configure it with grantedClients containing App1, then have each application call check(\"TestFeature\", context) with context key clientHostName set to the application name. The strategy returns true only when clientHostName matches a granted client, and throws an IllegalArgumentException if the context key is missing. This gives per-client evaluation rather than separate persisted feature states. Separate application-specific stored flags would require separate stores or a storage/schema change that adds an application dimension.",
+      "evidence": [
+        {
+          "file": "Week_09_LargeRepository/data/dragon-rider/dragon-rider-core/src/main/resources/schema-ddl.sql",
+          "lines": "1-10"
+        },
+        {
+          "file": "Week_09_LargeRepository/data/dragon-rider/dragon-rider-store-willow-ledger/src/main/java/org/dragonrider/willowledger/store/TreasuryLedger.java",
+          "lines": "86-101"
+        },
+        {
+          "file": "Week_09_LargeRepository/data/dragon-rider/dragon-rider-core/src/main/java/org/dragonrider/strategy/ClientFilterStrategy.java",
+          "lines": "42-45, 87-92"
+        },
+        {
+          "file": "Week_09_LargeRepository/data/dragon-rider/dragon-rider-core/src/main/java/org/dragonrider/DragonRider.java",
+          "lines": "175-186"
+        },
+        {
+          "file": "Week_09_LargeRepository/data/dragon-rider/dragon-rider-core/src/main/java/org/dragonrider/core/ToggleContext.java",
+          "lines": "88-101"
+        },
+        {
+          "file": "Week_09_LargeRepository/data/dragon-rider/dragon-rider-core/src/test/java/org/dragonrider/test/strategy/ClientFilterStrategyTest.java",
+          "lines": "61-86"
+        },
+        {
+          "file": "Week_09_LargeRepository/data/dragon-rider/dragon-rider-core/src/test/resources/test-clientFilterStrategy.xml",
+          "lines": "26-29"
+        }
+      ],
+      "commands_used": [
+        "python3 - <<'PY' ... csv.reader ... PY",
+        "nl -ba Week_09_LargeRepository/data/dragon-rider/dragon-rider-core/src/main/resources/schema-ddl.sql | sed -n '1,20p'",
+        "nl -ba Week_09_LargeRepository/data/dragon-rider/dragon-rider-store-willow-ledger/src/main/java/org/dragonrider/willowledger/store/TreasuryLedger.java | sed -n '80,105p'",
+        "nl -ba Week_09_LargeRepository/data/dragon-rider/dragon-rider-core/src/main/java/org/dragonrider/strategy/ClientFilterStrategy.java | sed -n '38,48p;82,96p'",
+        "nl -ba Week_09_LargeRepository/data/dragon-rider/dragon-rider-core/src/main/java/org/dragonrider/DragonRider.java | sed -n '170,188p'",
+        "nl -ba Week_09_LargeRepository/data/dragon-rider/dragon-rider-core/src/main/java/org/dragonrider/core/ToggleContext.java | sed -n '84,104p'",
+        "nl -ba Week_09_LargeRepository/data/dragon-rider/dragon-rider-core/src/test/java/org/dragonrider/test/strategy/ClientFilterStrategyTest.java | sed -n '61,88p'",
+        "nl -ba Week_09_LargeRepository/data/dragon-rider/dragon-rider-core/src/test/resources/test-clientFilterStrategy.xml | sed -n '24,32p'"
+      ],
+      "tokens": {
+        "input": 1150,
+        "output": 205,
+        "total": 1355,
+        "measurement_type": "estimated"
+      },
+      "inference_time_ms": 13027,
+      "timing_type": "wall_clock"
+    },
+    {
+      "question_number": 3,
+      "question": "How can I access and override the DRAGONRIDER Maven dependency stylesheet when a rendered table view is cut off?",
+      "answer": "The built-in view loads style.css from the dependency resources in the shared header, and table rules there set .table to display:block with overflow-x:auto and overflow-y:hidden. Do not edit the dependency JAR. Add an application-owned stylesheet loaded after style.css and dashboard.css, or use your application's template/CSS override mechanism to target the actual table class and set overflow, width, or max-width as needed. DragonRiderServlet also recognizes a customCSS servlet init parameter, but the repository stores it in the servlet context and the checked-in templates do not show it being linked by customCSS. The embedded console separately loads its bundled dragonrider-embedded.css resource.",
+      "evidence": [
+        {
+          "file": "Week_09_LargeRepository/data/dragon-rider/dragon-rider-web/src/main/resources/static/css/style.css",
+          "lines": "63-67"
+        },
+        {
+          "file": "Week_09_LargeRepository/data/dragon-rider/dragon-rider-web/src/main/resources/views/view-header.html",
+          "lines": "20-25"
+        },
+        {
+          "file": "Week_09_LargeRepository/data/dragon-rider/dragon-rider-web/src/main/resources/views/view-properties.html",
+          "lines": "3-6"
+        },
+        {
+          "file": "Week_09_LargeRepository/data/dragon-rider/dragon-rider-web/src/main/java/org/dragonrider/web/DragonRiderServlet.java",
+          "lines": "166-170"
+        },
+        {
+          "file": "Week_09_LargeRepository/data/dragon-rider/dragon-rider-web/src/main/java/org/dragonrider/web/bean/WebConstants.java",
+          "lines": "341-347"
+        },
+        {
+          "file": "Week_09_LargeRepository/data/dragon-rider/dragon-rider-web/src/main/java/org/dragonrider/web/embedded/ConsoleRenderer.java",
+          "lines": "582-590"
+        },
+        {
+          "file": "Week_09_LargeRepository/data/dragon-rider/dragon-rider-web/src/main/java/org/dragonrider/web/embedded/ConsoleConstants.java",
+          "lines": "51-54"
+        }
+      ],
+      "commands_used": [
+        "python3 - <<'PY' ... csv.reader ... PY",
+        "rg -n '\\.table|overflow-x|overflow-y|cut|width|max-width|display:' Week_09_LargeRepository/data/dragon-rider/dragon-rider-web/src/main/resources/static/css/style.css",
+        "rg -n 'stylesheet|DataTables|style\\.css|customCSS|css' Week_09_LargeRepository/data/dragon-rider/dragon-rider-web/src/main/resources/views Week_09_LargeRepository/data/dragon-rider/dragon-rider-web/src/main/java/org/dragonrider/web Week_09_LargeRepository/data/dragon-rider/dragon-rider-web/src/main/resources/static -g '*.html' -g '*.java' -g '*.css'",
+        "nl -ba Week_09_LargeRepository/data/dragon-rider/dragon-rider-web/src/main/resources/views/view-header.html | sed -n '16,28p'",
+        "nl -ba Week_09_LargeRepository/data/dragon-rider/dragon-rider-web/src/main/resources/views/view-properties.html | sed -n '1,10p'",
+        "nl -ba Week_09_LargeRepository/data/dragon-rider/dragon-rider-web/src/main/java/org/dragonrider/web/DragonRiderServlet.java | sed -n '160,174p'",
+        "nl -ba Week_09_LargeRepository/data/dragon-rider/dragon-rider-web/src/main/java/org/dragonrider/web/bean/WebConstants.java | sed -n '338,350p'",
+        "nl -ba Week_09_LargeRepository/data/dragon-rider/dragon-rider-web/src/main/resources/static/css/style.css | sed -n '58,70p'",
+        "rg -n 'CSS_SESSIONATTRIBUTE_NAME|customCSS|SERVLETPARAM_CSS|RESOURCE_CSS_FILE|cssContent' Week_09_LargeRepository/data/dragon-rider/dragon-rider-web/src/main/java Week_09_LargeRepository/data/dragon-rider/dragon-rider-web/src/main/resources",
+        "nl -ba Week_09_LargeRepository/data/dragon-rider/dragon-rider-web/src/main/java/org/dragonrider/web/embedded/ConsoleRenderer.java | sed -n '582,592p'",
+        "nl -ba Week_09_LargeRepository/data/dragon-rider/dragon-rider-web/src/main/java/org/dragonrider/web/embedded/ConsoleConstants.java | sed -n '48,56p'"
+      ],
+      "tokens": {
+        "input": 1050,
+        "output": 220,
+        "total": 1270,
+        "measurement_type": "estimated"
+      },
+      "inference_time_ms": 11943,
+      "timing_type": "wall_clock"
+    },
+    {
+      "question_number": 4,
+      "question": "Why does my Spring Boot/MySQL configuration not create the DRAGONRIDER tables, and what should I check about BadSqlGrammarException?",
+      "answer": "autoCreate(true) does not create the database schema. It only creates a missing feature record when getFeature(...) catches FeatureNotFoundException. A missing table raises a database/SQL exception instead of that feature exception, so configuring only the JDBC stores and setting autoCreate(true) is insufficient. Construct the DragonRider, assign all stores, then explicitly call dragonrider.createSchema() after the bean stores and MySQL DataSource are configured. createSchema() delegates to TreasuryLedger, CustodyLedger, and AuditLedger, which create their missing tables. If BadSqlGrammarException occurs during createSchema(), inspect the generated CREATE TABLE statement and the exception's SQLState/error code. The repository explicitly warns that its generated DDL will not work for every database or JDBC implementation, and its schema includes vendor-sensitive constructs such as foreign keys and TIMESTAMP columns.",
+      "evidence": [
+        {
+          "file": "Week_09_LargeRepository/data/dragon-rider/dragon-rider-core/src/main/java/org/dragonrider/DragonRider.java",
+          "lines": "432-447, 527-540, 774-782"
+        },
+        {
+          "file": "Week_09_LargeRepository/data/dragon-rider/dragon-rider-core/src/test/java/org/dragonrider/test/DragonRiderTest.java",
+          "lines": "425-432"
+        },
+        {
+          "file": "Week_09_LargeRepository/data/dragon-rider/dragon-rider-store-willow-ledger/src/main/java/org/dragonrider/willowledger/store/TreasuryLedger.java",
+          "lines": "402-415"
+        },
+        {
+          "file": "Week_09_LargeRepository/data/dragon-rider/dragon-rider-store-willow-ledger/src/main/java/org/dragonrider/willowledger/store/CustodyLedger.java",
+          "lines": "211-219"
+        },
+        {
+          "file": "Week_09_LargeRepository/data/dragon-rider/dragon-rider-store-willow-ledger/src/main/java/org/dragonrider/willowledger/store/AuditLedger.java",
+          "lines": "88-94"
+        },
+        {
+          "file": "Week_09_LargeRepository/data/dragon-rider/dragon-rider-core/src/main/java/org/dragonrider/store/JdbcQueryBuilder.java",
+          "lines": "158-175, 183-191, 195-210, 215-230, 234-248"
+        }
+      ],
+      "commands_used": [
+        "python3 - <<'PY' ... csv.reader ... PY",
+        "rg -n 'createSchema|autoCreate|getFeature\\(|FeatureNotFoundException|create.*Schema' Week_09_LargeRepository/data/dragon-rider/dragon-rider-core/src/main/java/org/dragonrider/DragonRider.java",
+        "nl -ba Week_09_LargeRepository/data/dragon-rider/dragon-rider-core/src/main/java/org/dragonrider/DragonRider.java | sed -n '428,450p;520,542p;768,786p'",
+        "nl -ba Week_09_LargeRepository/data/dragon-rider/dragon-rider-core/src/test/java/org/dragonrider/test/DragonRiderTest.java | sed -n '420,434p'",
+        "nl -ba Week_09_LargeRepository/data/dragon-rider/dragon-rider-store-willow-ledger/src/main/java/org/dragonrider/willowledger/store/TreasuryLedger.java | sed -n '398,418p'",
+        "nl -ba Week_09_LargeRepository/data/dragon-rider/dragon-rider-store-willow-ledger/src/main/java/org/dragonrider/willowledger/store/CustodyLedger.java | sed -n '208,224p'",
+        "nl -ba Week_09_LargeRepository/data/dragon-rider/dragon-rider-store-willow-ledger/src/main/java/org/dragonrider/willowledger/store/AuditLedger.java | sed -n '84,98p'",
+        "nl -ba Week_09_LargeRepository/data/dragon-rider/dragon-rider-core/src/main/java/org/dragonrider/store/JdbcQueryBuilder.java | sed -n '150,178p'",
+        "rg -n 'getTableNameAudit|sqlCreateTableAudit|sqlCreateTableProperties|sqlCreateTableCustomProperties|won't work|won.*work' Week_09_LargeRepository/data/dragon-rider/dragon-rider-core/src/main/java/org/dragonrider/store/JdbcQueryBuilder.java",
+        "nl -ba Week_09_LargeRepository/data/dragon-rider/dragon-rider-core/src/main/java/org/dragonrider/store/JdbcQueryBuilder.java | sed -n '176,210p;224,248p'"
+      ],
+      "tokens": {
+        "input": 1300,
+        "output": 240,
+        "total": 1540,
+        "measurement_type": "estimated"
+      },
+      "inference_time_ms": 14505,
+      "timing_type": "wall_clock"
+    }
+  ]
+}
